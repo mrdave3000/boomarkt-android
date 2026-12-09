@@ -28,7 +28,7 @@ import android.widget.TextView;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.MapFragment;
 import com.google.android.gms.maps.UiSettings;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.CameraPosition;
@@ -53,7 +53,7 @@ public class productFragment extends Fragment {
     private Brand owner;
     private FragmentActivity myContext;
     private GoogleMap googleMap;
-    private SupportMapFragment mapFragment;
+    private MapFragment mapFragment;
     private ArrayList estList = new ArrayList();
     private final int _default = 0x000000;
     private Palette palette;
@@ -184,7 +184,7 @@ public class productFragment extends Fragment {
     }
     private void setGoogleMaps(){
         //google maps
-        mapFragment = (SupportMapFragment)myContext.getSupportFragmentManager().findFragmentById(R.id.profile_map);
+        mapFragment = (MapFragment) getChildFragmentManager().findFragmentById(R.id.profile_map);
         mapFragment.getMapAsync(map -> {
             googleMap = map;
             if (((App) getActivity()).hasLocationPermission()) {
@@ -368,9 +368,6 @@ public class productFragment extends Fragment {
         scrollCapView.setOnTouchListener(null);
         cover.setImageBitmap(null);
         avatar.setImageBitmap(null);
-        SupportMapFragment f = (SupportMapFragment)myContext.getSupportFragmentManager().findFragmentById(R.id.profile_map);
-        androidx.fragment.app.FragmentTransaction ft = myContext.getSupportFragmentManager().beginTransaction();
-        ft.remove(f).commit();
     }
     private void closeProduct(){
         container.animate().y(((App) getActivity()).getYheight()).alpha(0).setDuration(300).setInterpolator(new AccelerateDecelerateInterpolator()).setListener(new Animator.AnimatorListener() {

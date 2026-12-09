@@ -231,7 +231,7 @@
                     android:layout_height="match_parent"
                     android:id="@+id/profile_map"
                     tools:context="com.boomarkt.app.MapsActivity"
-                    android:name="com.google.android.gms.maps.SupportMapFragment"
+                    android:name="com.google.android.gms.maps.MapFragment"
                     map:cameraTargetLat="-0.190663"
                     map:cameraTargetLng="-78.485757"
                     map:cameraZoom="15"

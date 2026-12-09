@@ -1,13 +1,14 @@
 package com.boomarkt.app;
 
-import android.util.Log;
+import android.net.Uri;
 
 /**
  * Created by davidrodriguez on 12/14/15.
  */
 public class Tools {
-    final public static String apiRoot = "https://api.boomarkt.com/";
-    final public static String staticRoot =  "https://static.boomarkt.com";
+    // Server addresses are set per build type in app/build.gradle.
+    final public static String apiRoot = BuildConfig.API_ROOT;
+    final public static String staticRoot = BuildConfig.STATIC_ROOT;
     final private static String api_near = "api/near/";
     final private static String api_category = "api/category/";
     final public static String api_establishment = "api/establishment/";
@@ -51,7 +52,7 @@ public class Tools {
         return new StringBuilder(apiRoot).append(api_event).append(id).toString();
     }
     public String buildgeneralSeach(String query, double latitude, double longitude){
-        return new StringBuilder(apiRoot).append(api_search_total).append(longitude).append(",").append(latitude).append("/").append(query).toString();
+        return new StringBuilder(apiRoot).append(api_search_total).append(longitude).append(",").append(latitude).append("/").append(Uri.encode(query)).toString();
     }
     public String buildExploreRequest(double latitude, double longitude){
         return new  StringBuilder(apiRoot).append(api_explore).append(longitude).append(",").append(latitude).toString();

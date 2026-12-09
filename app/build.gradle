@@ -43,8 +43,17 @@ android {
         debug {
             // Enables the createDebugUnitTestCoverageReport task (JaCoCo).
             enableUnitTestCoverage true
+            // Local boomarkt-api (docker compose up). 10.0.2.2 is the emulator's alias
+            // for the host machine; set BOOMARKT_SERVER_URL to use a physical device.
+            def server = secret('BOOMARKT_SERVER_URL') ?: 'http://10.0.2.2:6262'
+            buildConfigField 'String', 'API_ROOT', "\"${server}/\""
+            buildConfigField 'String', 'STATIC_ROOT', "\"${server}\""
         }
         release {
+            // boomarkt-api serves both the API and the images from one origin.
+            def server = secret('BOOMARKT_SERVER_URL') ?: 'https://api.boomarkt.com'
+            buildConfigField 'String', 'API_ROOT', "\"${server}/\""
+            buildConfigField 'String', 'STATIC_ROOT', "\"${server}\""
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (signingConfigs.findByName('release')) {
@@ -54,6 +63,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig true
         renderScript true
     }
 

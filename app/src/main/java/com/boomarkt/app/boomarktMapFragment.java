@@ -28,7 +28,6 @@ import com.android.volley.toolbox.Volley;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.MapFragment;
-import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.UiSettings;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.CameraPosition;
@@ -95,7 +94,7 @@ public class boomarktMapFragment extends Fragment{
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         blurAppend = (ImageView)getView().findViewById(R.id.blur_append);
-        SupportMapFragment mapFragment = (SupportMapFragment) myContext.getSupportFragmentManager().findFragmentById(R.id.map_interactions);
+        MapFragment mapFragment = (MapFragment) getChildFragmentManager().findFragmentById(R.id.map_interactions);
         cameraHandler = new GoogleMap.OnCameraIdleListener() {
             @Override
             public void onCameraIdle() {
@@ -119,6 +118,9 @@ public class boomarktMapFragment extends Fragment{
         // The map loads asynchronously; configure it once it is ready.
         mapFragment.getMapAsync(map -> {
             googleMap = map;
+            if (userLocation != null) {
+                setUserLocation(userLocation);
+            }
             try {
                 if (((App) getActivity()).hasLocationPermission()) {
                     googleMap.setMyLocationEnabled(true);
@@ -278,7 +280,6 @@ public class boomarktMapFragment extends Fragment{
                                                     }
                                                     if (i == (list.size() - 1)) {
                                                         ((App) getActivity()).setActiveEstablishmentsList(list);
-                                                        list = null;
                                                         if(initNearestMarker){
                                                             updateCameraToNearestMarker(googleMap.getCameraPosition());
                                                             initNearestMarker = false;
@@ -348,6 +349,10 @@ public class boomarktMapFragment extends Fragment{
     }
     public void setUserLocation(final Location location){
             this.userLocation = location;
+            if (googleMap == null) {
+                // The map is still loading; the location is applied once it is ready.
+                return;
+            }
             Handler handle = new Handler();
             handle.post(new Runnable() {
                 @Override
@@ -409,7 +414,7 @@ public class boomarktMapFragment extends Fragment{
     }
     public void removeMapFragment(){
 
-        //SupportMapFragment f = (SupportMapFragment)myContext.getSupportFragmentManager().findFragmentById(R.id.map_interactions);
+        //SupportMapFragment f = (MapFragment) getChildFragmentManager().findFragmentById(R.id.map_interactions);
         //androidx.fragment.app.FragmentTransaction ft = myContext.getSupportFragmentManager().beginTransaction();
         //ft.remove(f).commit();
     }

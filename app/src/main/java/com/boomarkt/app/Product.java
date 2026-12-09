@@ -3,6 +3,7 @@ package com.boomarkt.app;
 import org.json.JSONObject;
 
 import java.io.Serializable;
+import java.util.Locale;
 
 /**
  * Created by davidrodriguez on 12/15/15.
@@ -26,8 +27,12 @@ public class Product implements Serializable {
 
         }
         // Free items come back with a null or missing price; the UI renders "$ " + price.
-        price = Json.string(object, "price");
-        if (price == null) {
+        Object rawPrice = object.isNull("price") ? null : object.opt("price");
+        if (rawPrice instanceof Number) {
+            price = String.format(Locale.US, "%.2f", ((Number) rawPrice).doubleValue());
+        } else if (rawPrice != null) {
+            price = rawPrice.toString();
+        } else {
             price = "0.00";
         }
         try{

@@ -38,7 +38,9 @@ import android.annotation.SuppressLint;
 import android.content.pm.PackageManager;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.Priority;
 import com.google.android.gms.maps.model.LatLng;
 
 import org.json.JSONArray;
@@ -284,13 +286,26 @@ public class App extends FragmentActivity {
 
     @SuppressLint("MissingPermission") // only called after hasLocationPermission()
     private void requestLastLocation() {
-        LocationServices.getFusedLocationProviderClient(this).getLastLocation()
-                .addOnSuccessListener(this, location -> {
-                    userLocation = location;
-                    if (homeMap != null) {
-                        homeMap.setUserLocation(location);
-                    }
-                });
+        FusedLocationProviderClient client = LocationServices.getFusedLocationProviderClient(this);
+        client.getLastLocation().addOnSuccessListener(this, location -> {
+            if (location != null) {
+                deliverLocation(location);
+            } else {
+                // No cached fix (fresh install or device reboot): ask for a current one.
+                client.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)
+                        .addOnSuccessListener(this, this::deliverLocation);
+            }
+        });
+    }
+
+    private void deliverLocation(Location location) {
+        if (location == null) {
+            return;
+        }
+        userLocation = location;
+        if (homeMap != null) {
+            homeMap.setUserLocation(location);
+        }
     }
     public void restoreMarkers(boolean input){
         homeMap.setUpdatableMarkers(input);

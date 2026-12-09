@@ -23,6 +23,17 @@ public class ProductTest {
     }
 
     @Test
+    public void numericPriceIsFormattedWithTwoDecimals() throws Exception {
+        // boomarkt-api stores prices as numbers, e.g. "price": 3.5
+        JSONObject json = Fixtures.load("product.json");
+        json.put("price", 3.5);
+        assertThat(new Product(json).price).isEqualTo("3.50");
+
+        json.put("price", 89);
+        assertThat(new Product(json).price).isEqualTo("89.00");
+    }
+
+    @Test
     public void nullPriceFallsBackToZero() throws Exception {
         // The API sends "price": null for free items; the UI renders "$ " + price.
         JSONObject json = Fixtures.load("product.json");

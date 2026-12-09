@@ -16,48 +16,74 @@ public class ToolsTest {
 
     private final Tools tools = new Tools();
 
+    // The server address depends on the build type (see app/build.gradle).
+    private static final String API = BuildConfig.API_ROOT;
+
     // --- URL builders -------------------------------------------------------
     // The API expects coordinates as "longitude,latitude" (GeoJSON order).
 
     @Test
     public void buildNearRequest_putsLongitudeBeforeLatitude() {
         assertThat(tools.buildNearRequest(LAT, LNG))
-                .isEqualTo("https://api.boomarkt.com/api/near/-78.4891,-0.2105");
+                .isEqualTo(API + "api/near/-78.4891,-0.2105");
     }
 
     @Test
     public void buildCategoryRequest_includesCategoryAndCoordinates() {
         assertThat(tools.buildCategoryRequest("cat-coffee", LAT, LNG))
-                .isEqualTo("https://api.boomarkt.com/api/category/cat-coffee/-78.4891,-0.2105");
+                .isEqualTo(API + "api/category/cat-coffee/-78.4891,-0.2105");
     }
 
     @Test
     public void buildExploreRequest_putsLongitudeBeforeLatitude() {
         assertThat(tools.buildExploreRequest(LAT, LNG))
-                .isEqualTo("https://api.boomarkt.com/api/explore/-78.4891,-0.2105");
+                .isEqualTo(API + "api/explore/-78.4891,-0.2105");
     }
 
     @Test
     public void buildGeneralSearch_appendsQueryAfterCoordinates() {
         assertThat(tools.buildgeneralSeach("coffee", LAT, LNG))
-                .isEqualTo("https://api.boomarkt.com/api/search/total/-78.4891,-0.2105/coffee");
+                .isEqualTo(API + "api/search/total/-78.4891,-0.2105/coffee");
+    }
+
+    @Test
+    public void buildGeneralSearch_encodesSpacesAndAccents() {
+        assertThat(tools.buildgeneralSeach("poetry cinema", LAT, LNG))
+                .isEqualTo(API + "api/search/total/-78.4891,-0.2105/poetry%20cinema");
+        assertThat(tools.buildgeneralSeach("librería", LAT, LNG))
+                .isEqualTo(API + "api/search/total/-78.4891,-0.2105/librer%C3%ADa");
+    }
+
+    @Test
+    public void buildGeneralSearch_encodesPathSeparators() {
+        assertThat(tools.buildgeneralSeach("a/b?c", LAT, LNG))
+                .isEqualTo(API + "api/search/total/-78.4891,-0.2105/a%2Fb%3Fc");
+    }
+
+    @Test
+    public void debugBuildTalksToLocalBackend() {
+        // 10.0.2.2 is the Android emulator's alias for the host machine.
+        assertThat(BuildConfig.API_ROOT).endsWith("/");
+        assertThat(BuildConfig.STATIC_ROOT).doesNotContain("/api");
+        assertThat(Tools.apiRoot).isEqualTo(BuildConfig.API_ROOT);
+        assertThat(Tools.staticRoot).isEqualTo(BuildConfig.STATIC_ROOT);
     }
 
     @Test
     public void buildResourceRequests_appendIdToResourcePath() {
         assertThat(tools.buildProfileRequest("brand-001"))
-                .isEqualTo("https://api.boomarkt.com/api/profile/brand-001");
+                .isEqualTo(API + "api/profile/brand-001");
         assertThat(tools.buildProductRequest("prod-001"))
-                .isEqualTo("https://api.boomarkt.com/api/product/prod-001");
+                .isEqualTo(API + "api/product/prod-001");
         assertThat(tools.buildCuponRequest("cup-001"))
-                .isEqualTo("https://api.boomarkt.com/api/cupon/cup-001");
+                .isEqualTo(API + "api/cupon/cup-001");
         assertThat(tools.buildEventRequest("evt-001"))
-                .isEqualTo("https://api.boomarkt.com/api/event/evt-001");
+                .isEqualTo(API + "api/event/evt-001");
     }
 
     @Test
     public void buildStoreCode_pointsAtCodeEndpoint() {
-        assertThat(tools.buildStoreCode()).isEqualTo("https://api.boomarkt.com/api/code/");
+        assertThat(tools.buildStoreCode()).isEqualTo(API + "api/code/");
     }
 
     // --- Email validation ---------------------------------------------------

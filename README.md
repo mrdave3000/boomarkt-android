@@ -6,8 +6,9 @@ Boomarkt is a location-based discovery app for local businesses. Users browse a 
 nearby establishments by category (food, culture, shopping, sports, …) and open brand profiles
 with their products, coupons and events. Coupons can be redeemed in-app with a store code.
 
-Originally built in 2015–2016. In 2026 the project was brought up to a modern toolchain and given
-an automated test suite.
+Originally built in 2015–2016. In 2026 the project was brought up to a modern toolchain, given
+an automated test suite, and reconnected to its backend,
+[boomarkt-api](https://github.com/mrdave3000/boomarkt-api), which runs locally with Docker.
 
 ## Features
 
@@ -45,8 +46,11 @@ or set them as environment variables:
 ```properties
 sdk.dir=/path/to/Android/sdk
 
-# Google Maps SDK for Android key (optional: the map is blank without it)
+# Google Maps SDK for Android key (the map and its markers are blank without it)
 MAPS_API_KEY=your-maps-api-key
+
+# Backend address (optional; debug defaults to the emulator's host, http://10.0.2.2:6262)
+BOOMARKT_SERVER_URL=http://192.168.1.20:6262
 
 # Release signing (optional: only needed for assembleRelease)
 RELEASE_STORE_FILE=/path/to/release.keystore
@@ -57,10 +61,23 @@ RELEASE_KEY_PASSWORD=...
 
 ### Build and run
 
+The app needs the [boomarkt-api](https://github.com/mrdave3000/boomarkt-api) backend. It comes
+with demo data, so you can run the whole stack locally:
+
 ```bash
-./gradlew assembleDebug          # build the debug APK
-./gradlew installDebug           # install on a connected device or emulator
+# 1. Start the backend (in the boomarkt-api repo)
+docker compose up --build
+
+# 2. Build and install the app (in this repo)
+./gradlew installDebug
 ```
+
+Debug builds talk to `http://10.0.2.2:6262`, which is the emulator's address for your computer.
+The demo businesses are in Quito, Ecuador, so set the emulator's location to La Floresta
+(`adb emu geo fix -78.4891 -0.2105`) or open *Extended controls → Location*.
+
+To use a physical phone, set `BOOMARKT_SERVER_URL=http://<your-computer's-LAN-IP>:6262` in
+`local.properties`. Release builds use `BOOMARKT_SERVER_URL` too, and only allow HTTPS.
 
 ## Testing
 
@@ -102,6 +119,23 @@ Writing the tests turned up these bugs in the original code. Each has a regressi
 - **Products with no price showed "$ null".** A missing `price` skipped the `"0.00"` fallback,
   and the null check used `==` string comparison.
 - **Records without an `_id` crashed the cache.** `LruCache.put` throws on a `null` key.
+- **Search URLs weren't encoded.** A query with a space or an accent produced an invalid URL.
+- **Numeric prices rendered as "3.5".** The API stores prices as numbers; they now always show
+  two decimals.
+
+### Bugs found by running the app
+
+Running the modernized app on an Android 14 emulator against the local backend found these:
+
+- **Crash on launch.** The map screens are platform `android.app.Fragment`s that embedded
+  AndroidX `SupportMapFragment`s. Android 14 refuses the mix. They now use `MapFragment`
+  through the screen's own child fragment manager.
+- **No location on a fresh install.** With no cached GPS fix, the app searched around (0,0)
+  and never asked again. It now requests a current location, and waits for the map to load
+  before moving the camera.
+- **Crash after loading markers.** The marker loop set its own list to `null` on the last item,
+  then read it again.
+- **One card per screen in list view.** Each card filled the whole screen height.
 
 ## Project structure
 
