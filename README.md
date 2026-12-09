@@ -1,6 +1,6 @@
 # Boomarkt for Android
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/mrdave3000/boomarkt-android/actions/workflows/ci.yml/badge.svg)](https://github.com/mrdave3000/boomarkt-android/actions/workflows/ci.yml)
 
 Boomarkt is a location-based discovery app for local businesses. Users browse a live map of
 nearby establishments by category (food, culture, shopping, sports, …) and open brand profiles
