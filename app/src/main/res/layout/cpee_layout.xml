@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="@color/groceries"
+    >
+
+    <View
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/white_circle"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="248dp"/>
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/cloud_03"
+        android:layout_marginTop="220dp"
+        android:layout_marginLeft="16dp"/>
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/cloud_04"
+        android:layout_marginTop="248dp"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="32dp"/>
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@drawable/cpee_bg"
+        android:layout_alignParentBottom="true" android:scaleType="fitEnd"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="248dp"
+            android:layout_height="wrap_content"
+            android:padding="24dp"
+            android:text="@string/here_you_will_find"
+            android:textColor="@color/white"
+            android:textSize="24dp"/>
+
+    </LinearLayout>
+
+
+</RelativeLayout>

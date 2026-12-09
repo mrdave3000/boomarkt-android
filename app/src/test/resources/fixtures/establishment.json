@@ -1,0 +1,15 @@
+{
+  "_id": "est-001",
+  "name": "Café Quito — La Floresta",
+  "website": "cafequito.example",
+  "adress": "Av. 12 de Octubre N24-562",
+  "cover": "/img/est-001/cover.jpg",
+  "phone": "+593 2 555 0101",
+  "latitude": -0.2105,
+  "longitude": -78.4891,
+  "owner": {
+    "_id": "brand-001",
+    "brand": "Café Quito",
+    "category": "cat-coffee"
+  }
+}

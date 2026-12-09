@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/cards_height">
+    <LinearLayout
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="450dp"
+        android:orientation="vertical"
+        android:id="@+id/cards_container"
+        tools:ignore="UselessParent">
+                <com.boomarkt.app.amaticText
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:text="@string/loading_text"
+                    android:id="@+id/bar_tittle"
+                    android:textColor="@color/Grey_800"
+                    android:textSize="15pt"
+                    android:gravity="center"
+                    android:layout_gravity="center"
+                    />
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_marginTop="0dp"
+            android:id="@+id/card_viewer"
+            android:scrollbars="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/transparent">
+        </androidx.recyclerview.widget.RecyclerView>
+    </LinearLayout>
+</FrameLayout>

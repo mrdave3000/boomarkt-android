@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/paper_bg">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:background="@color/boomarkt_green"
+        >
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:src="@drawable/exalted_yellow"/>
+        <com.boomarkt.app.amaticText
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:textSize="18pt"
+            android:text="@string/to_focus_on_location"
+            android:textColor="@color/white"
+            android:gravity="center"/>
+        <LinearLayout
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sub_white_card"
+            android:orientation="vertical"
+            android:padding="10dp">
+            <androidx.cardview.widget.CardView
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_margin="8dp"
+                card_view:cardCornerRadius="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:layout_width="match_parent" android:scaleType="centerCrop" android:id="@+id/est_image_placer"
+                        android:layout_height="240dp" android:background="@drawable/map_dtap"
+                        android:contentDescription="@null"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+
+        </LinearLayout>
+    </LinearLayout>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:layout_alignParentBottom="true" android:gravity="center">
+        <RelativeLayout
+            android:layout_gravity="center|bottom"
+            android:id="@+id/fab_interaction"
+            android:clickable="true"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/circle_yellow"
+            android:layout_marginBottom="16dp"
+
+            >
+            <ImageView
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_centerInParent="true"
+                android:src="@drawable/icon_feedback"
+                android:contentDescription="@null"
+                android:id="@+id/ink_feedback"/>
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/explore_icon"
+                android:layout_centerInParent="true"
+                android:contentDescription="@null"/>
+
+        </RelativeLayout>
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/touch"
+            android:layout_marginTop="26dp"
+            />
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/touch"
+            android:layout_marginTop="18dp"
+            android:layout_marginLeft="18dp"
+            android:rotation="305"
+            />
+
+    </RelativeLayout>
+    <com.boomarkt.app.amaticText
+        android:layout_width="112dp"
+        android:layout_height="wrap_content"
+        android:text="@string/double_tap"
+        android:textSize="32dp"
+        android:background="@drawable/circle_yellow"
+        android:padding="10dp"
+        android:gravity="center"
+        android:lineSpacingExtra="-8dp"
+        android:textColor="@color/Grey_800"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="64dp"
+        android:layout_marginLeft="32dp"/>
+</RelativeLayout>

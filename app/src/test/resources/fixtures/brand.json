@@ -1,0 +1,18 @@
+{
+  "_id": "brand-001",
+  "brand": "Café Quito",
+  "category": "cat-coffee",
+  "email": "hola@cafequito.example",
+  "cover": "/img/brand-001/cover.jpg",
+  "avatar": "/img/brand-001/avatar.jpg",
+  "website": "cafequito.example",
+  "phone": "+593 2 555 0100",
+  "about": "Specialty coffee roasted in the Andes.",
+  "facebook": "cafequito",
+  "twitter": "cafequito",
+  "instagram": "cafequito",
+  "establishments": [{ "_id": "est-001" }, { "_id": "est-002" }],
+  "products": [{ "_id": "prod-001" }],
+  "cupons": [{ "_id": "cup-001" }, { "_id": "cup-002" }, { "_id": "cup-003" }],
+  "events": [{ "_id": "evt-001" }]
+}

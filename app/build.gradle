@@ -1,0 +1,108 @@
+plugins {
+    alias(libs.plugins.android.application)
+    id 'jacoco'
+}
+
+// Secrets are never committed. They are read from local.properties (gitignored)
+// or from environment variables (e.g. GitHub Actions secrets).
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def secret = { String name -> localProps.getProperty(name) ?: System.getenv(name) }
+
+android {
+    namespace 'com.boomarkt.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.boomarkt.app'
+        minSdk 21
+        targetSdk 34
+        versionCode 5
+        versionName '1.14'
+
+        renderscriptTargetApi 21
+
+        manifestPlaceholders = [mapsApiKey: secret('MAPS_API_KEY') ?: '']
+    }
+
+    signingConfigs {
+        if (secret('RELEASE_STORE_FILE')) {
+            release {
+                storeFile file(secret('RELEASE_STORE_FILE'))
+                storePassword secret('RELEASE_STORE_PASSWORD')
+                keyAlias secret('RELEASE_KEY_ALIAS')
+                keyPassword secret('RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Enables the createDebugUnitTestCoverageReport task (JaCoCo).
+            enableUnitTestCoverage true
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.findByName('release')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    buildFeatures {
+        renderScript true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                testLogging {
+                    events 'passed', 'skipped', 'failed'
+                    exceptionFormat 'full'
+                }
+            }
+        }
+    }
+
+    lint {
+        // Legacy code base: report issues without failing the build.
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.cardview
+    implementation libs.androidx.core
+    implementation libs.androidx.fragment
+    implementation libs.androidx.palette
+    implementation libs.androidx.recyclerview
+    implementation libs.androidx.viewpager
+    implementation libs.volley
+    implementation libs.play.services.maps
+    implementation libs.play.services.location
+
+    testImplementation libs.junit
+    testImplementation libs.truth
+    testImplementation libs.robolectric
+    testImplementation libs.androidx.test.core
+    // Volley's BasicNetwork references legacy org.apache.http types. Android's runtime
+    // resolves them lazily, but the JVM verifier used by Robolectric needs them on the classpath.
+    testImplementation libs.apache.httpclient
+}
+
+// Robolectric loads app classes through its own class loader; without this, JaCoCo reports 0%.
+tasks.withType(Test).configureEach { testTask ->
+    testTask.jacoco.includeNoLocationClasses = true
+    testTask.jacoco.excludes = ['jdk.internal.*']
+}

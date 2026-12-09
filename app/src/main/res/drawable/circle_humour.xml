@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:useLevel="false"
+    android:shape='oval'
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+
+    >
+    <gradient android:startColor="@color/boomarkt_purple" android:endColor="@color/boomarkt_purple"
+        android:angle="315"/>
+    <corners android:radius="36dp"></corners>
+</shape>
+

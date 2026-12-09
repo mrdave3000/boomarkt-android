@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    Boomarkt colours
+
+    -->
+
+    <color name="white">#ffffff</color>
+    <color name="sub_white">#fafafa</color>
+
+    <color name="boomarkt_green">#06ed7e</color>
+    <color name="boomarkt_purple">#5f3890</color>
+    <color name="indigo">#303378</color>
+    <color name="boomarkt_yellow">#FFEF58</color>
+    <color name="Grey_800">#333333</color>
+    <color name="transparent">#00000000</color>
+    <color name="opaque_black">#20000000</color>
+    <color name="cyan_main">#26e6ff</color>
+    <color name="Magenta_700">#fd4a69</color>
+    <color name="orange_main">#feb301</color>
+    <color name="food">#FDD835</color>
+    <color name="entertainment">#FEB301</color>
+    <color name="culture">#F96138</color>
+    <color name="sports">#F6695E</color>
+    <color name="health">#FD4A69</color>
+    <color name="shopping">#EE4988</color>
+    <color name="industrial">#07EA48</color>
+    <color name="transportation">#30E676</color>
+    <color name="accomodations">#2CC6AC</color>
+    <color name="groceries">#26E6FF</color>
+    <color name="education">#1E96F3</color>
+    <color name="services">#0E65C0</color>
+
+
+
+
+
+    <!--
+    general colours
+    -->
+    <color name="dark_paper">#303030</color>
+    <color name="dark_paper_shadow">#212121</color>
+    <color name="green_shadow">#14db77</color>
+    <color name="paper_bg">#EEEEEE</color>
+
+</resources>

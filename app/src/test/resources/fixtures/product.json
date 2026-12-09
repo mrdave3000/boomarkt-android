@@ -1,0 +1,8 @@
+{
+  "_id": "prod-001",
+  "owner": "brand-001",
+  "name": "Cold Brew",
+  "description": "18-hour steeped cold brew.",
+  "price": "3.50",
+  "cover": "/img/prod-001/cover.jpg"
+}
